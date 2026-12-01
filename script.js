@@ -1,0 +1,10 @@
+(()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const tick=()=>{$('#t').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,3e4);
+addEventListener('scroll',()=>{$('#bar').style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%'},{passive:true});
+const dot=$('#dot');addEventListener('mousemove',e=>{dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px'});
+$$('a,button,.row,.grid>div').forEach(el=>{el.addEventListener('mouseenter',()=>dot.classList.add('h'));el.addEventListener('mouseleave',()=>dot.classList.remove('h'))});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,n=+el.dataset.n,d=+(el.dataset.d||0),s=el.dataset.s||'',t0=performance.now();
+const f=t=>{const p=Math.min((t-t0)/1500,1),v=n*(1-Math.pow(1-p,4));el.textContent=(d?v.toFixed(d):Math.round(v).toLocaleString())+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);co.unobserve(el)}),{threshold:.6});$$('[data-n]').forEach(el=>co.observe(el));
+$('#copy').onclick=()=>{navigator.clipboard.writeText('harshstuffs@gmail.com').then(()=>{$('#copy').textContent='copied ✓'})};
+})();
